@@ -1,0 +1,10 @@
+# 本地资产与生成物，不进版本库
+GameAssets/
+headphones/
+
+# 构建产物
+viewer/dist/
+viewer/manifest.json
+
+# macOS
+.DS_Store
