@@ -152,8 +152,18 @@ async function boot() {
     $('rescan').onclick = () => APP_BRIDGE.postMessage({ action: 'reload' });
     $('footnote').innerHTML = '原生 App 模式 · 把文件夹或 .glb 拖进窗口即可切换 · ⌘O 打开文件夹 · ⌘R 重新扫描 · 渲染：model-viewer 4.4.0（内置，离线可用）';
   }
-  const res = await fetch('manifest.json', { cache: 'no-store' });
-  const m = await res.json();
+  let m;
+  try {
+    const res = await fetch('manifest.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    m = await res.json();
+  } catch (e) {
+    m = { count: 0, totalBytes: 0, items: [] };
+    $('summary').textContent = 'manifest 读取失败';
+    $('empty').hidden = false;
+    $('empty').textContent = APP ? '按 ⌘O 选一个放 .glb 的文件夹' : '先跑 node viewer/build.mjs 生成 manifest';
+    return;
+  }
   state.root = m.root || '';
   state.items = (m.items || []).map(normalizeItem);
   if (state.root) {

@@ -94,8 +94,10 @@ function walk(dir, out = []) {
 }
 
 if (!fs.existsSync(ASSETS)) {
-  console.error(`找不到资产目录: ${ASSETS}`);
-  process.exit(1);
+  // 仓库里不含示例资产：产出空 manifest，页面会显示"空目录"提示
+  fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), count: 0, totalBytes: 0, items: [] }, null, 2));
+  console.log(`⚠ 没有资产目录 ${path.relative(ROOT, ASSETS) || ASSETS}（可 ln -s <你的模型目录> GameAssets）→ 已写入空 manifest`);
+  process.exit(0);
 }
 
 const items = [];
