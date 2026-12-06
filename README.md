@@ -40,6 +40,11 @@ node viewer/serve.mjs                 # → http://localhost:5173/viewer/
 node viewer/serve.mjs 8080            # 换端口
 ```
 
+```bash
+# 仓库不含示例资产，浏览器模式需要有 GameAssets/ 目录（软链到你自己的模型目录即可）
+ln -s ~/path/to/models GameAssets
+```
+
 > 浏览器模式必须走 http，不能双击 `index.html` —— `file://` 下浏览器禁止加载 GLB。
 > 原生 App 没有这个限制，就是它存在的理由。
 
